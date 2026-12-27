@@ -62,16 +62,19 @@ campo `image`:
 kg({ id: "osobuco", name: "Osobuco", …, image: "/images/productos/osobuco.jpg" }),
 ```
 
-Hoy tienen fotografía diecinueve cortes de vacuno: filete, entraña, entrecot,
-flat iron, lomo vetado, lomo liso, tomahawk, punta de ganso, punta picana,
-pollo barriga, vacío argentino, chuleta de res, asado americano, arrachera,
-postas, asiento, tapabarriga, asado de tiras y osobuco. Agregar las que faltan es solo dejar el archivo en esa carpeta y
+Hoy tienen fotografía 34 de los 67 productos: toda la categoría Vacuno y buena
+parte de Cerdo. Agregar las que faltan es solo dejar el archivo en esa carpeta y
 sumar la línea `image`; una prueba automática comprueba que cada ruta declarada
 corresponda a un archivo que existe.
 
 Las fotos se muestran **sin recortar**, en formato cuadrado, porque vienen
 compuestas así: recortarlas a formato apaisado parte el corte por la mitad. Por
 eso conviene que las nuevas también sean cuadradas y con el mismo fondo oscuro.
+
+Se guardan en **WebP a 1100 px**. Comparado con JPEG a 900 px, que era el
+formato anterior, se ve más nítido y pesa alrededor de un 30 % menos. Conviene
+generarlas siempre desde el archivo original y no desde una versión ya
+comprimida, para no perder calidad dos veces.
 
 Mientras solo una parte de los productos tenga fotografía, en pantallas anchas
 quedan espacios en blanco junto a las tarjetas que sí la tienen: son más altas

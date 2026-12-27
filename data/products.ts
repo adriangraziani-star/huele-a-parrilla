@@ -158,7 +158,7 @@ export const products: Product[] = [
     weightMin: 1.8,
     weightMax: 2.8,
     preparation: true,
-    image: "/images/productos/filete.jpg",
+    image: "/images/productos/filete.webp",
   }),
   kg({
     id: "entrana",
@@ -166,7 +166,7 @@ export const products: Product[] = [
     categoryId: "vacuno",
     price: 16990,
     preparation: true,
-    image: "/images/productos/entrana.jpg",
+    image: "/images/productos/entrana.webp",
   }),
   kg({
     id: "entrecot",
@@ -177,7 +177,7 @@ export const products: Product[] = [
     preparation: false,
     operationalNote:
       "Cada Entrecot pesa aproximadamente entre 400 y 600 g. Un kilogramo corresponde normalmente a unas 2 unidades.",
-    image: "/images/productos/entrecot.jpg",
+    image: "/images/productos/entrecot.webp",
   }),
   piece({
     id: "flat-iron",
@@ -187,7 +187,7 @@ export const products: Product[] = [
     weightMin: 1.5,
     weightMax: 2.2,
     preparation: true,
-    image: "/images/productos/flat-iron.jpg",
+    image: "/images/productos/flat-iron.webp",
   }),
   kg({
     id: "lomo-vetado",
@@ -195,7 +195,7 @@ export const products: Product[] = [
     categoryId: "vacuno",
     price: 15990,
     preparation: true,
-    image: "/images/productos/lomo-vetado.jpg",
+    image: "/images/productos/lomo-vetado.webp",
   }),
   kg({
     id: "lomo-liso",
@@ -203,7 +203,7 @@ export const products: Product[] = [
     categoryId: "vacuno",
     price: 14990,
     preparation: true,
-    image: "/images/productos/lomo-liso.jpg",
+    image: "/images/productos/lomo-liso.webp",
   }),
   piece({
     id: "tomahawk",
@@ -213,7 +213,7 @@ export const products: Product[] = [
     weightMin: 1,
     weightMax: 1.5,
     preparation: false,
-    image: "/images/productos/tomahawk.jpg",
+    image: "/images/productos/tomahawk.webp",
   }),
   piece({
     id: "punta-de-ganso",
@@ -225,7 +225,7 @@ export const products: Product[] = [
     preparation: true,
     operationalNote:
       "La pieza conserva su capa de grasa exterior. Si prefieres reducirla, indícalo en las indicaciones especiales.",
-    image: "/images/productos/punta-de-ganso.jpg",
+    image: "/images/productos/punta-de-ganso.webp",
   }),
   kg({
     id: "punta-picana",
@@ -233,7 +233,7 @@ export const products: Product[] = [
     categoryId: "vacuno",
     price: 13990,
     preparation: true,
-    image: "/images/productos/punta-picana.jpg",
+    image: "/images/productos/punta-picana.webp",
   }),
   kg({
     id: "pollo-barriga",
@@ -241,7 +241,7 @@ export const products: Product[] = [
     categoryId: "vacuno",
     price: 12990,
     preparation: true,
-    image: "/images/productos/pollo-barriga.jpg",
+    image: "/images/productos/pollo-barriga.webp",
   }),
   kg({
     id: "asado-americano",
@@ -249,7 +249,7 @@ export const products: Product[] = [
     categoryId: "vacuno",
     price: 12990,
     preparation: true,
-    image: "/images/productos/asado-americano.jpg",
+    image: "/images/productos/asado-americano.webp",
   }),
   kg({
     id: "arrachera",
@@ -257,7 +257,7 @@ export const products: Product[] = [
     categoryId: "vacuno",
     price: 12990,
     preparation: true,
-    image: "/images/productos/arrachera.jpg",
+    image: "/images/productos/arrachera.webp",
   }),
   kg({
     id: "chuleta-de-res",
@@ -265,7 +265,7 @@ export const products: Product[] = [
     categoryId: "vacuno",
     price: 12990,
     preparation: true,
-    image: "/images/productos/chuleta-de-res.jpg",
+    image: "/images/productos/chuleta-de-res.webp",
   }),
   piece({
     id: "pieza-vacio-argentino",
@@ -275,7 +275,7 @@ export const products: Product[] = [
     weightMin: 4,
     weightMax: 5.7,
     preparation: true,
-    image: "/images/productos/pieza-vacio-argentino.jpg",
+    image: "/images/productos/pieza-vacio-argentino.webp",
   }),
   kg({
     id: "postas",
@@ -283,7 +283,7 @@ export const products: Product[] = [
     categoryId: "vacuno",
     price: 12990,
     preparation: true,
-    image: "/images/productos/postas.jpg",
+    image: "/images/productos/postas.webp",
   }),
   kg({ id: "aranita", name: "Arañita", categoryId: "vacuno", price: 12990, preparation: false }),
   kg({
@@ -292,7 +292,7 @@ export const products: Product[] = [
     categoryId: "vacuno",
     price: 12990,
     preparation: true,
-    image: "/images/productos/asiento.jpg",
+    image: "/images/productos/asiento.webp",
   }),
   kg({
     id: "tapabarriga",
@@ -300,7 +300,7 @@ export const products: Product[] = [
     categoryId: "vacuno",
     price: 12990,
     preparation: true,
-    image: "/images/productos/tapabarriga.jpg",
+    image: "/images/productos/tapabarriga.webp",
   }),
   kg({ id: "palanca", name: "Palanca", categoryId: "vacuno", price: 12990, preparation: true }),
   kgWithWholePiece({
@@ -313,7 +313,7 @@ export const products: Product[] = [
     preparation: true,
     portionPlaceholder:
       "Ej.: en tiras, corte banderita, grosor delgado, trozos medianos, etc.",
-    image: "/images/productos/asado-de-tiras.jpg",
+    image: "/images/productos/asado-de-tiras.webp",
   }),
   piece({
     id: "estomaguillo",
@@ -323,17 +323,47 @@ export const products: Product[] = [
     weightMin: 6,
     weightMax: 8,
     preparation: true,
+    image: "/images/productos/estomaguillo.webp",
   }),
-  kg({ id: "sobrecostilla", name: "Sobrecostilla", categoryId: "vacuno", price: 11990, preparation: true }),
-  kg({ id: "huachalomo", name: "Huachalomo", categoryId: "vacuno", price: 11990, preparation: true }),
-  kg({ id: "plateada", name: "Plateada", categoryId: "vacuno", price: 11990, preparation: true }),
-  kg({ id: "pollo-ganso", name: "Pollo Ganso", categoryId: "vacuno", price: 11990, preparation: true }),
+  kg({
+    id: "sobrecostilla",
+    name: "Sobrecostilla",
+    categoryId: "vacuno",
+    price: 11990,
+    preparation: true,
+    image: "/images/productos/sobrecostilla.webp",
+  }),
+  kg({
+    id: "huachalomo",
+    name: "Huachalomo",
+    categoryId: "vacuno",
+    price: 11990,
+    preparation: true,
+    image: "/images/productos/huachalomo.webp",
+  }),
+  kg({
+    id: "plateada",
+    name: "Plateada",
+    categoryId: "vacuno",
+    price: 11990,
+    preparation: true,
+    image: "/images/productos/plateada.webp",
+  }),
+  kg({
+    id: "pollo-ganso",
+    name: "Pollo Ganso",
+    categoryId: "vacuno",
+    price: 11990,
+    preparation: true,
+    image: "/images/productos/pollo-ganso.webp",
+  }),
   kg({
     id: "molida-tartaro",
     name: "Molida Tártaro",
     categoryId: "vacuno",
     price: 11990,
     preparation: false,
+    image: "/images/productos/molida-tartaro.webp",
   }),
   kg({
     id: "molida-especial",
@@ -342,6 +372,7 @@ export const products: Product[] = [
     price: 9990,
     preparation: false,
     specialInstructionsPlaceholder: "Ej.: separar en bolsas de 500 g.",
+    image: "/images/productos/molida-especial.webp",
   }),
   kg({
     id: "osobuco",
@@ -349,12 +380,28 @@ export const products: Product[] = [
     categoryId: "vacuno",
     price: 8990,
     preparation: false,
-    image: "/images/productos/osobuco.jpg",
+    image: "/images/productos/osobuco.webp",
   }),
   kg({ id: "hueso-carnudo", name: "Hueso Carnudo", categoryId: "vacuno", price: 4990, preparation: false }),
+  fixedUnit({
+    id: "tuetano",
+    name: "Tuétano",
+    categoryId: "vacuno",
+    price: 3990,
+    preparation: false,
+    operationalNote: "Cada tuétano corresponde a un hueso cortado a la mitad.",
+    image: "/images/productos/tuetano.webp",
+  }),
 
   // ─────────────────────────── CERDO ───────────────────────────
-  kg({ id: "malaya-de-cerdo", name: "Malaya de Cerdo", categoryId: "cerdo", price: 12990, preparation: true }),
+  kg({
+    id: "malaya-de-cerdo",
+    name: "Malaya de Cerdo",
+    categoryId: "cerdo",
+    price: 12990,
+    preparation: true,
+    image: "/images/productos/malaya-de-cerdo.webp",
+  }),
   kg({
     id: "costillar-con-malaya",
     name: "Costillar con Malaya",
@@ -362,6 +409,7 @@ export const products: Product[] = [
     price: 10990,
     preparation: true,
     operationalNote: "Las piezas parten aproximadamente desde 1 kg.",
+    image: "/images/productos/costillar-con-malaya.webp",
   }),
   piece({
     id: "costillar-americano",
@@ -371,12 +419,41 @@ export const products: Product[] = [
     weightMin: 1.5,
     weightMax: 2.2,
     preparation: true,
+    image: "/images/productos/costillar-americano.webp",
   }),
-  kg({ id: "pork-belly", name: "Pork Belly", categoryId: "cerdo", price: 10990, preparation: true }),
-  kg({ id: "baby-ribs", name: "Baby Ribs", categoryId: "cerdo", price: 10990, preparation: true }),
+  kg({
+    id: "pork-belly",
+    name: "Pork Belly",
+    categoryId: "cerdo",
+    price: 10990,
+    preparation: true,
+    image: "/images/productos/pork-belly.webp",
+  }),
+  kg({
+    id: "baby-ribs",
+    name: "Baby Ribs",
+    categoryId: "cerdo",
+    price: 10990,
+    preparation: true,
+    image: "/images/productos/baby-ribs.webp",
+  }),
   kg({ id: "tocino-ahumado", name: "Tocino Ahumado", categoryId: "cerdo", price: 10990, preparation: true }),
-  kg({ id: "chuleta-ahumada", name: "Chuleta Ahumada", categoryId: "cerdo", price: 10990, preparation: false }),
-  kg({ id: "solomillo-de-cerdo", name: "Solomillo de Cerdo", categoryId: "cerdo", price: 9990, preparation: true }),
+  kg({
+    id: "chuleta-ahumada",
+    name: "Chuleta Ahumada",
+    categoryId: "cerdo",
+    price: 10990,
+    preparation: false,
+    image: "/images/productos/chuleta-ahumada.webp",
+  }),
+  kg({
+    id: "solomillo-de-cerdo",
+    name: "Solomillo de Cerdo",
+    categoryId: "cerdo",
+    price: 9990,
+    preparation: true,
+    image: "/images/productos/solomillo-de-cerdo.webp",
+  }),
   kg({ id: "chuleta-parrillera", name: "Chuleta Parrillera", categoryId: "cerdo", price: 7990, preparation: true }),
   kg({ id: "chuleta-centro", name: "Chuleta Centro", categoryId: "cerdo", price: 7990, preparation: true }),
   kg({ id: "lomo-de-cerdo", name: "Lomo de Cerdo", categoryId: "cerdo", price: 7990, preparation: true }),
@@ -461,7 +538,6 @@ export const products: Product[] = [
   }),
   kg({ id: "rinon", name: "Riñón", categoryId: "subproductos", price: 5990, preparation: false }),
   // Sin precio vigente confirmado: se registran internamente y no se publican.
-  kg({ id: "tuetano", name: "Tuétano", categoryId: "subproductos", price: null, active: false }),
   kg({ id: "charchas", name: "Charchas", categoryId: "subproductos", price: null, active: false }),
   kg({ id: "chunchules", name: "Chunchules", categoryId: "subproductos", price: null, active: false }),
   kg({ id: "higado", name: "Hígado", categoryId: "subproductos", price: null, active: false }),

@@ -90,6 +90,16 @@ describe("integridad del catálogo", () => {
     expect(getProduct("pata-de-vacuno")?.price).toBe(10990);
   });
 
+  it("el tuétano se vende por unidad dentro de vacuno", () => {
+    const product = getProduct("tuetano");
+    expect(product?.active).toBe(true);
+    expect(product?.price).toBe(3990);
+    expect(product?.saleMode).toBe("FIXED_UNIT");
+    expect(product?.pricingUnit).toBe("unit");
+    // El negocio lo vende junto a los cortes de vacuno, no entre los subproductos.
+    expect(product?.categoryId).toBe("vacuno");
+  });
+
   it("las molidas no ofrecen pieza entera / porcionado", () => {
     expect(getProduct("molida-especial")?.allowPreparationChoice).toBe(false);
     expect(getProduct("molida-tartaro")?.allowPreparationChoice).toBe(false);
@@ -98,7 +108,6 @@ describe("integridad del catálogo", () => {
 
   it("los productos sin precio confirmado no se publican", () => {
     const pendientes = [
-      "tuetano",
       "charchas",
       "chunchules",
       "higado",
