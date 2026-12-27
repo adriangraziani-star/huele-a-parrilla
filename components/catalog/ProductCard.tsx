@@ -76,7 +76,9 @@ export function ProductCard({ product, inCart, onAdd }: ProductCardProps) {
           src={product.image}
           alt={product.name}
           loading="lazy"
-          className="mb-4 aspect-[4/3] w-full rounded-[10px] object-cover"
+          /* Las fotografías del catálogo son cuadradas y vienen compuestas así:
+             recortarlas a formato apaisado corta el corte por la mitad. */
+          className="mb-4 aspect-square w-full rounded-[10px] bg-charcoal object-cover"
         />
       ) : null}
 

@@ -25,6 +25,8 @@ interface BaseOptions {
   preparation?: boolean;
   instructions?: boolean;
   operationalNote?: string | null;
+  /** Ruta de la fotografía del producto, cuando existe una. */
+  image?: string | null;
   portionPlaceholder?: string | null;
   specialInstructionsPlaceholder?: string | null;
   active?: boolean;
@@ -42,7 +44,7 @@ const base = (options: BaseOptions) => ({
   specialInstructionsPlaceholder: options.specialInstructionsPlaceholder ?? null,
   active: options.active ?? true,
   featured: options.featured ?? false,
-  image: null,
+  image: options.image ?? null,
   shortDescription: null,
   operationalNote: options.operationalNote ?? null,
 });
@@ -157,7 +159,14 @@ export const products: Product[] = [
     weightMax: 2.8,
     preparation: true,
   }),
-  kg({ id: "entrana", name: "Entraña", categoryId: "vacuno", price: 16990, preparation: true }),
+  kg({
+    id: "entrana",
+    name: "Entraña",
+    categoryId: "vacuno",
+    price: 16990,
+    preparation: true,
+    image: "/images/productos/entrana.jpg",
+  }),
   kg({
     id: "entrecot",
     name: "Entrecot",
@@ -167,6 +176,7 @@ export const products: Product[] = [
     preparation: false,
     operationalNote:
       "Cada Entrecot pesa aproximadamente entre 400 y 600 g. Un kilogramo corresponde normalmente a unas 2 unidades.",
+    image: "/images/productos/entrecot.jpg",
   }),
   piece({
     id: "flat-iron",
@@ -187,6 +197,7 @@ export const products: Product[] = [
     weightMin: 1,
     weightMax: 1.5,
     preparation: false,
+    image: "/images/productos/tomahawk.jpg",
   }),
   piece({
     id: "punta-de-ganso",
@@ -198,6 +209,7 @@ export const products: Product[] = [
     preparation: true,
     operationalNote:
       "La pieza conserva su capa de grasa exterior. Si prefieres reducirla, indícalo en las indicaciones especiales.",
+    image: "/images/productos/punta-de-ganso.jpg",
   }),
   kg({ id: "punta-picana", name: "Punta Picana", categoryId: "vacuno", price: 13990, preparation: true }),
   kg({ id: "pollo-barriga", name: "Pollo Barriga", categoryId: "vacuno", price: 12990, preparation: true }),
@@ -257,7 +269,14 @@ export const products: Product[] = [
     preparation: false,
     specialInstructionsPlaceholder: "Ej.: separar en bolsas de 500 g.",
   }),
-  kg({ id: "osobuco", name: "Osobuco", categoryId: "vacuno", price: 8990, preparation: false }),
+  kg({
+    id: "osobuco",
+    name: "Osobuco",
+    categoryId: "vacuno",
+    price: 8990,
+    preparation: false,
+    image: "/images/productos/osobuco.jpg",
+  }),
   kg({ id: "hueso-carnudo", name: "Hueso Carnudo", categoryId: "vacuno", price: 4990, preparation: false }),
 
   // ─────────────────────────── CERDO ───────────────────────────

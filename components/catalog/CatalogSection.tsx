@@ -150,7 +150,7 @@ export function CatalogSection() {
               {visibleProducts.length}{" "}
               {visibleProducts.length === 1 ? "producto" : "productos"}
             </p>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+            <div className="mt-4 grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
               {visibleProducts.map((product) => (
                 <ProductCard
                   key={product.id}

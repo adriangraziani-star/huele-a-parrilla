@@ -53,13 +53,33 @@ sobre fondo blanco o mármol) **como sobre fotos oscuras** (una tabla de madera
 sobre granito), y para que ambas convivan en la misma franja sin que una parezca
 apagada al lado de la otra. No hace falta que edites las fotos para oscurecerlas.
 
+## Fotografías de producto
+
+Van en `public/images/productos/` y se conectan en `data/products.ts` con el
+campo `image`:
+
+```ts
+kg({ id: "osobuco", name: "Osobuco", …, image: "/images/productos/osobuco.jpg" }),
+```
+
+Hoy tienen fotografía cinco cortes: entrecot, punta de ganso, osobuco, entraña y
+tomahawk. Agregar las que faltan es solo dejar el archivo en esa carpeta y
+sumar la línea `image`; una prueba automática comprueba que cada ruta declarada
+corresponda a un archivo que existe.
+
+Las fotos se muestran **sin recortar**, en formato cuadrado, porque vienen
+compuestas así: recortarlas a formato apaisado parte el corte por la mitad. Por
+eso conviene que las nuevas también sean cuadradas y con el mismo fondo oscuro.
+
+Mientras solo una parte de los productos tenga fotografía, en pantallas anchas
+quedan espacios en blanco junto a las tarjetas que sí la tienen: son más altas
+que las demás. Se empareja solo a medida que se completan las fotos. En teléfono
+no se nota, porque el catálogo va en una sola columna.
+
 ## Reglas de uso
 
-- **El catálogo no lleva fotografías.** Las imágenes de esta carpeta son
-  material editorial de marca: no deben usarse como foto de un producto
-  concreto ni como miniatura de una tarjeta.
-- Si en el futuro se agregan fotos de producto, se cargan en `data/products.ts`
-  cambiando `image: null` por la ruta del archivo. La interfaz ya está preparada
-  para mostrarlas sin modificar ninguna otra lógica.
+- Las imágenes de la raíz de esta carpeta son **material editorial de marca**
+  (portada, franjas, cierre): no deben usarse como foto de un producto
+  concreto. Las fotos de producto viven en `productos/`.
 - El favicon se genera desde el logo oficial una vez que el archivo esté
   disponible.

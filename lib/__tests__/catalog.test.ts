@@ -1,3 +1,6 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+
 import { describe, expect, it } from "vitest";
 
 import { categories } from "@/data/categories";
@@ -109,10 +112,20 @@ describe("integridad del catálogo", () => {
     }
   });
 
-  it("ningún producto nace con descripción o imagen inventada", () => {
+  it("ningún producto nace con una descripción inventada", () => {
     for (const product of products) {
       expect(product.shortDescription, `descripción de ${product.id}`).toBeNull();
-      expect(product.image, `imagen de ${product.id}`).toBeNull();
+    }
+  });
+
+  it("toda fotografía declarada corresponde a un archivo que existe", () => {
+    // Una ruta mal escrita no rompe el build: la tarjeta simplemente queda sin
+    // foto en producción. Por eso se comprueba contra el disco.
+    for (const product of products) {
+      if (product.image === null) continue;
+      expect(product.image, `ruta de ${product.id}`).toMatch(/^\/images\//);
+      const archivo = join(process.cwd(), "public", product.image);
+      expect(existsSync(archivo), `falta el archivo ${product.image}`).toBe(true);
     }
   });
 
