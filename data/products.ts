@@ -197,7 +197,14 @@ export const products: Product[] = [
     preparation: true,
     image: "/images/productos/lomo-vetado.jpg",
   }),
-  kg({ id: "lomo-liso", name: "Lomo Liso", categoryId: "vacuno", price: 14990, preparation: true }),
+  kg({
+    id: "lomo-liso",
+    name: "Lomo Liso",
+    categoryId: "vacuno",
+    price: 14990,
+    preparation: true,
+    image: "/images/productos/lomo-liso.jpg",
+  }),
   piece({
     id: "tomahawk",
     name: "Tomahawk",
@@ -220,8 +227,22 @@ export const products: Product[] = [
       "La pieza conserva su capa de grasa exterior. Si prefieres reducirla, indícalo en las indicaciones especiales.",
     image: "/images/productos/punta-de-ganso.jpg",
   }),
-  kg({ id: "punta-picana", name: "Punta Picana", categoryId: "vacuno", price: 13990, preparation: true }),
-  kg({ id: "pollo-barriga", name: "Pollo Barriga", categoryId: "vacuno", price: 12990, preparation: true }),
+  kg({
+    id: "punta-picana",
+    name: "Punta Picana",
+    categoryId: "vacuno",
+    price: 13990,
+    preparation: true,
+    image: "/images/productos/punta-picana.jpg",
+  }),
+  kg({
+    id: "pollo-barriga",
+    name: "Pollo Barriga",
+    categoryId: "vacuno",
+    price: 12990,
+    preparation: true,
+    image: "/images/productos/pollo-barriga.jpg",
+  }),
   kg({
     id: "asado-americano",
     name: "Asado Americano",
@@ -263,6 +284,7 @@ export const products: Product[] = [
     preparation: true,
     portionPlaceholder:
       "Ej.: en tiras, corte banderita, grosor delgado, trozos medianos, etc.",
+    image: "/images/productos/asado-de-tiras.jpg",
   }),
   piece({
     id: "estomaguillo",
