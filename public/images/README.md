@@ -62,8 +62,8 @@ campo `image`:
 kg({ id: "osobuco", name: "Osobuco", …, image: "/images/productos/osobuco.jpg" }),
 ```
 
-Hoy tienen fotografía cinco cortes: entrecot, punta de ganso, osobuco, entraña y
-tomahawk. Agregar las que faltan es solo dejar el archivo en esa carpeta y
+Hoy tienen fotografía diez cortes: filete, entraña, entrecot, flat iron, lomo
+vetado, tomahawk, punta de ganso, asado americano, arrachera y osobuco. Agregar las que faltan es solo dejar el archivo en esa carpeta y
 sumar la línea `image`; una prueba automática comprueba que cada ruta declarada
 corresponda a un archivo que existe.
 
