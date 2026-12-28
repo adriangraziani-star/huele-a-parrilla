@@ -108,6 +108,20 @@ describe("integridad del catálogo", () => {
     expect(product?.categoryId).toBe("subproductos");
   });
 
+  it("charchas, chunchules y longaniza ahumada se publican con su precio", () => {
+    const esperado = {
+      charchas: 6990,
+      chunchules: 7990,
+      "longaniza-ahumada": 7990,
+    };
+    for (const [id, price] of Object.entries(esperado)) {
+      const product = getProduct(id);
+      expect(product?.active, `estado de ${id}`).toBe(true);
+      expect(product?.price, `precio de ${id}`).toBe(price);
+      expect(product?.saleMode, `modalidad de ${id}`).toBe("KG_STANDARD");
+    }
+  });
+
   it("las molidas no ofrecen pieza entera / porcionado", () => {
     expect(getProduct("molida-especial")?.allowPreparationChoice).toBe(false);
     expect(getProduct("molida-tartaro")?.allowPreparationChoice).toBe(false);
@@ -115,12 +129,7 @@ describe("integridad del catálogo", () => {
   });
 
   it("los productos sin precio confirmado no se publican", () => {
-    const pendientes = [
-      "charchas",
-      "chunchules",
-      "entrana-de-cerdo",
-      "longaniza-ahumada",
-    ];
+    const pendientes = ["entrana-de-cerdo"];
     for (const id of pendientes) {
       expect(getProduct(id)?.price, `precio de ${id}`).toBeNull();
       expect(getProduct(id)?.active, `estado de ${id}`).toBe(false);

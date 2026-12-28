@@ -62,11 +62,9 @@ campo `image`:
 kg({ id: "osobuco", name: "Osobuco", …, image: "/images/productos/osobuco.jpg" }),
 ```
 
-Hoy tienen fotografía 67 de los 71 productos declarados. De los publicados
-solo faltan tocino ahumado, lomo de cerdo, pulpa de cerdo y el carbón.
-
-Charchas, chunchules y longaniza ahumada ya tienen su fotografía guardada,
-pero siguen sin publicarse porque no tienen precio confirmado. Quedan los tres extras y
+Hoy tienen fotografía 67 de los 72 productos declarados. De los 71 que se
+publican solo faltan tocino ahumado, lomo de cerdo, pulpa de cerdo y el
+carbón. La entraña de cerdo sigue retenida sin precio. Quedan los tres extras y
 cuatro cortes sueltos de vacuno y cerdo. Faltan los subproductos y los extras. Faltan subproductos, extras,
 truto corto, truto ala y algunos cortes sueltos. Faltan subproductos, extras,
 los trutos de pollo y algunos cortes sueltos. Faltan pollo, subproductos y extras. Agregar las que faltan es solo dejar el archivo en esa carpeta y
