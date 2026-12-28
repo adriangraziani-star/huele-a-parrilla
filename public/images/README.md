@@ -62,8 +62,8 @@ campo `image`:
 kg({ id: "osobuco", name: "Osobuco", …, image: "/images/productos/osobuco.jpg" }),
 ```
 
-Hoy tienen fotografía 53 de los 68 productos: Vacuno, Cerdo y Pollo quedan
-cubiertos salvo cinco cortes sueltos. Faltan los subproductos y los extras. Faltan subproductos, extras,
+Hoy tienen fotografía 62 de los 69 productos. Quedan los tres extras y
+cuatro cortes sueltos de vacuno y cerdo. Faltan los subproductos y los extras. Faltan subproductos, extras,
 truto corto, truto ala y algunos cortes sueltos. Faltan subproductos, extras,
 los trutos de pollo y algunos cortes sueltos. Faltan pollo, subproductos y extras. Agregar las que faltan es solo dejar el archivo en esa carpeta y
 sumar la línea `image`; una prueba automática comprueba que cada ruta declarada

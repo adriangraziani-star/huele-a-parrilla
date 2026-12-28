@@ -100,6 +100,14 @@ describe("integridad del catálogo", () => {
     expect(product?.categoryId).toBe("vacuno");
   });
 
+  it("el hígado se publica con su precio por kilo", () => {
+    const product = getProduct("higado");
+    expect(product?.active).toBe(true);
+    expect(product?.price).toBe(6990);
+    expect(product?.saleMode).toBe("KG_STANDARD");
+    expect(product?.categoryId).toBe("subproductos");
+  });
+
   it("las molidas no ofrecen pieza entera / porcionado", () => {
     expect(getProduct("molida-especial")?.allowPreparationChoice).toBe(false);
     expect(getProduct("molida-tartaro")?.allowPreparationChoice).toBe(false);
@@ -110,7 +118,6 @@ describe("integridad del catálogo", () => {
     const pendientes = [
       "charchas",
       "chunchules",
-      "higado",
       "entrana-de-cerdo",
       "longaniza-ahumada",
     ];
