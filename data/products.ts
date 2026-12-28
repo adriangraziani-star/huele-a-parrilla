@@ -518,7 +518,14 @@ export const products: Product[] = [
     preparation: false,
     image: "/images/productos/patas-de-cerdo.webp",
   }),
-  kg({ id: "manteca", name: "Manteca", categoryId: "cerdo", price: 4990, preparation: false }),
+  kg({
+    id: "manteca",
+    name: "Manteca",
+    categoryId: "cerdo",
+    price: 4990,
+    preparation: false,
+    image: "/images/productos/manteca.webp",
+  }),
   // Se conserva internamente hasta nueva confirmación comercial.
   kg({
     id: "entrana-de-cerdo",
@@ -536,14 +543,23 @@ export const products: Product[] = [
     categoryId: "pollo",
     price: 8990,
     preparation: false,
+    image: "/images/productos/filete-de-pechuga.webp",
   }),
-  kg({ id: "pechuga-con-hueso", name: "Pechuga con Hueso", categoryId: "pollo", price: 7990, preparation: false }),
+  kg({
+    id: "pechuga-con-hueso",
+    name: "Pechuga con Hueso",
+    categoryId: "pollo",
+    price: 7990,
+    preparation: false,
+    image: "/images/productos/pechuga-con-hueso.webp",
+  }),
   pieceWithoutRange({
     id: "pollo-entero",
     name: "Pollo Entero",
     categoryId: "pollo",
     price: 5990,
     preparation: false,
+    image: "/images/productos/pollo-entero.webp",
   }),
   kg({
     id: "truto-entero",
@@ -556,7 +572,14 @@ export const products: Product[] = [
   kg({ id: "truto-ala", name: "Truto Ala / Alas", categoryId: "pollo", price: 4990, preparation: false }),
   kg({ id: "corazon-de-pollo", name: "Corazón de Pollo", categoryId: "pollo", price: 4990, preparation: false }),
   kg({ id: "panita-de-pollo", name: "Panita de Pollo", categoryId: "pollo", price: 3990, preparation: false }),
-  kg({ id: "patas-de-pollo", name: "Patas de Pollo", categoryId: "pollo", price: 1990, preparation: false }),
+  kg({
+    id: "patas-de-pollo",
+    name: "Patas de Pollo",
+    categoryId: "pollo",
+    price: 1990,
+    preparation: false,
+    image: "/images/productos/patas-de-pollo.webp",
+  }),
 
   // ───────────────────────── SUBPRODUCTOS ─────────────────────────
   piece({
