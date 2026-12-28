@@ -285,7 +285,6 @@ export const products: Product[] = [
     preparation: true,
     image: "/images/productos/postas.webp",
   }),
-  kg({ id: "aranita", name: "Arañita", categoryId: "vacuno", price: 12990, preparation: false }),
   kg({
     id: "asiento",
     name: "Asiento",
@@ -686,8 +685,22 @@ export const products: Product[] = [
     image: "/images/productos/rinon.webp",
   }),
   // Sin precio vigente confirmado: se registran internamente y no se publican.
-  kg({ id: "charchas", name: "Charchas", categoryId: "subproductos", price: null, active: false }),
-  kg({ id: "chunchules", name: "Chunchules", categoryId: "subproductos", price: null, active: false }),
+  kg({
+    id: "charchas",
+    name: "Charchas",
+    categoryId: "subproductos",
+    price: null,
+    active: false,
+    image: "/images/productos/charchas.webp",
+  }),
+  kg({
+    id: "chunchules",
+    name: "Chunchules",
+    categoryId: "subproductos",
+    price: null,
+    active: false,
+    image: "/images/productos/chunchules.webp",
+  }),
   kg({
     id: "higado",
     name: "Hígado",
@@ -704,8 +717,16 @@ export const products: Product[] = [
     categoryId: "extras",
     price: 7990,
     preparation: false,
+    image: "/images/productos/longaniza-artesanal.webp",
   }),
-  kg({ id: "butifarras", name: "Butifarras", categoryId: "extras", price: 7990, preparation: false }),
+  kg({
+    id: "butifarras",
+    name: "Butifarras",
+    categoryId: "extras",
+    price: 7990,
+    preparation: false,
+    image: "/images/productos/butifarras.webp",
+  }),
   fixedPackage({
     id: "carbon",
     name: "Carbón",
@@ -723,6 +744,7 @@ export const products: Product[] = [
     price: null,
     preparation: false,
     active: false,
+    image: "/images/productos/longaniza-ahumada.webp",
   }),
 ];
 
