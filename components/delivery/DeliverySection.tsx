@@ -10,7 +10,11 @@ import {
   deliveryWindowShort,
 } from "@/data/business";
 import { trackEvent } from "@/lib/analytics";
-import { listActiveCommunes, searchCommunes } from "@/lib/delivery";
+import {
+  formatShippingFee,
+  listActiveCommunes,
+  searchCommunes,
+} from "@/lib/delivery";
 import { formatCLP } from "@/lib/format";
 import { formatEstimate } from "@/lib/pricing";
 import { scrollToSection } from "@/lib/scroll";
@@ -194,11 +198,52 @@ export function DeliverySection() {
                     <dt className="text-[0.76rem] font-semibold uppercase tracking-wide text-charcoal-muted">
                       Despacho
                     </dt>
-                    <dd className="price mt-1 text-[1.1rem]">
-                      {formatCLP(commune.shippingFee)}
+                    <dd
+                      className={
+                        commune.shippingFee === null
+                          ? "mt-1 text-[0.92rem] font-semibold text-leather"
+                          : "price mt-1 text-[1.1rem]"
+                      }
+                    >
+                      {formatShippingFee(commune.shippingFee)}
                     </dd>
                   </div>
                 </dl>
+
+                {/* Pudahuel es muy extensa: la tarifa depende de la distancia
+                    hasta la dirección, así que se muestran los tramos en vez
+                    de arriesgar un valor equivocado. */}
+                {commune.distanceTiers ? (
+                  <div className="bg-cream px-5 pb-5">
+                    <p className="text-[0.8rem] leading-snug text-charcoal-muted">
+                      {commune.commune.deliveryNote}
+                    </p>
+                    <dl className="mt-3 overflow-hidden rounded-[10px] border border-leather/20">
+                      {commune.distanceTiers.map((tier, index) => (
+                        <div
+                          key={tier.label}
+                          className={`flex items-baseline justify-between gap-3 px-3 py-2 text-[0.82rem] ${
+                            index % 2 === 0 ? "bg-ivory" : "bg-cream"
+                          }`}
+                        >
+                          <dt className="text-charcoal-muted">{tier.label}</dt>
+                          <dd className="text-right">
+                            <span className="price">
+                              {formatCLP(tier.shippingFee)}
+                            </span>
+                            <span className="text-charcoal-muted">
+                              {" "}
+                              · mínimo {formatCLP(tier.minimumOrder)}
+                            </span>
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <p className="mt-2 text-[0.76rem] text-charcoal-muted">
+                      Distancia en vehículo desde Matadero Franklin.
+                    </p>
+                  </div>
+                ) : null}
 
                 <div className="space-y-1 bg-cream px-5 pb-5 text-[0.84rem] text-charcoal-muted">
                   <p>
@@ -257,7 +302,7 @@ export function DeliverySection() {
                             </div>
                             <div className="flex justify-between gap-4">
                               <dt className="text-charcoal-muted">Despacho</dt>
-                              <dd className="price">{formatCLP(commune.shippingFee)}</dd>
+                              <dd className="price">{formatShippingFee(commune.shippingFee)}</dd>
                             </div>
                             <div className="flex justify-between gap-4 pt-1">
                               <dt className="font-bold text-charcoal">Total estimado</dt>

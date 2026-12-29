@@ -1,12 +1,35 @@
 import { communes, getCommune } from "@/data/communes";
 import { getZone } from "@/data/zones";
+import { formatCLP } from "@/lib/format";
 import { normalizeSearchText } from "@/lib/text";
 import type {
   Commune,
   CommuneConditions,
   DeliveryValidation,
   DeliveryValidationStatus,
+  DistanceTier,
 } from "@/types";
+
+/**
+ * Tramos de Pudahuel, medidos en distancia vehicular desde Matadero Franklin
+ * hasta la dirección exacta del cliente.
+ */
+const distanceTiersFromMatadero = (): DistanceTier[] => {
+  const tier = (id: number, label: string): DistanceTier => {
+    const zone = getZone(id);
+    if (!zone) throw new Error(`Zona inexistente: ${id}`);
+    return {
+      label,
+      minimumOrder: zone.minimumOrder,
+      shippingFee: zone.shippingFee,
+    };
+  };
+  return [
+    tier(2, "Menos de 15 km"),
+    tier(3, "Entre 15 y 20 km"),
+    tier(4, "Más de 20 km"),
+  ];
+};
 
 /** Condiciones vigentes de una comuna, derivadas de su zona. */
 export const getShippingForCommune = (
@@ -18,12 +41,30 @@ export const getShippingForCommune = (
   const zone = getZone(commune.zoneId);
   if (!zone) return null;
 
+  // La tarifa depende de la distancia y la aplicación no puede medirla. Se
+  // deja pendiente en lugar de mostrar un valor equivocado. El mínimo que se
+  // exige es el del tramo más cercano: es el piso de cualquier escenario.
+  if (commune.pricingMode === "distanceFromMatadero") {
+    const tiers = distanceTiersFromMatadero();
+    return {
+      commune,
+      zone,
+      minimumOrder: Math.min(...tiers.map((tier) => tier.minimumOrder)),
+      shippingFee: null,
+      active: commune.active,
+      pricingPending: true,
+      distanceTiers: tiers,
+    };
+  }
+
   return {
     commune,
     zone,
     minimumOrder: zone.minimumOrder,
-    shippingFee: zone.shippingFee,
+    shippingFee: commune.shippingFeeOverride ?? zone.shippingFee,
     active: commune.active,
+    pricingPending: false,
+    distanceTiers: null,
   };
 };
 
@@ -90,6 +131,7 @@ export const validateDeliveryMinimum = (
     status,
     minimumOrder,
     shippingFee,
+    pricingPending: conditions.pricingPending,
     missingAmount,
     cartMin: cart.cartMin,
     cartMax: cart.cartMax,
@@ -103,3 +145,10 @@ export const validateDeliveryMinimum = (
  */
 export const isMinimumSatisfied = (validation: DeliveryValidation): boolean =>
   validation.status === "SAFE";
+
+/**
+ * Etiqueta del despacho. Cuando la tarifa depende de la distancia se declara
+ * pendiente: nunca se muestra un valor que podría estar equivocado.
+ */
+export const formatShippingFee = (shippingFee: number | null): string =>
+  shippingFee === null ? "Por confirmar" : formatCLP(shippingFee);

@@ -81,6 +81,15 @@ export interface Zone {
   shippingFee: number;
 }
 
+/**
+ * Cómo se determina el despacho de una comuna.
+ * - zone: las condiciones salen de su zona.
+ * - distanceFromMatadero: dependen de la distancia vehicular desde Matadero
+ *   Franklin hasta la dirección exacta, que la aplicación no puede medir. La
+ *   tarifa queda pendiente de confirmación.
+ */
+export type CommunePricingMode = "zone" | "distanceFromMatadero";
+
 export interface Commune {
   id: string;
   name: string;
@@ -88,14 +97,33 @@ export interface Commune {
   zoneId: number;
   active: boolean;
   deliveryNote: string | null;
+  /** Despacho propio, cuando difiere del de su zona. */
+  shippingFeeOverride: number | null;
+  pricingMode: CommunePricingMode;
+}
+
+/** Un tramo de distancia con las condiciones que le corresponden. */
+export interface DistanceTier {
+  label: string;
+  minimumOrder: number;
+  shippingFee: number;
 }
 
 export interface CommuneConditions {
   commune: Commune;
   zone: Zone;
+  /**
+   * Mínimo exigido. Con tarifa pendiente corresponde al tramo más cercano:
+   * es el piso que el cliente debe alcanzar en cualquier escenario.
+   */
   minimumOrder: number;
-  shippingFee: number;
+  /** `null` cuando la tarifa depende de la distancia y está por confirmar. */
+  shippingFee: number | null;
   active: boolean;
+  /** La tarifa y el mínimo definitivos se confirman por WhatsApp. */
+  pricingPending: boolean;
+  /** Tramos aplicables cuando la tarifa depende de la distancia. */
+  distanceTiers: DistanceTier[] | null;
 }
 
 export interface CartItem {
@@ -137,7 +165,9 @@ export type DeliveryValidationStatus =
 export interface DeliveryValidation {
   status: DeliveryValidationStatus;
   minimumOrder: number;
-  shippingFee: number;
+  shippingFee: number | null;
+  /** La tarifa definitiva depende de la distancia y se confirma aparte. */
+  pricingPending: boolean;
   /** minimumOrder − cartMin. Fórmula única en toda la aplicación. */
   missingAmount: number;
   cartMin: number;

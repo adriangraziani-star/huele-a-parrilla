@@ -100,7 +100,11 @@ export const generateWhatsAppMessage = (
   const { totals, conditions } = order;
   const valueRows: string[] = ["*VALORES*"];
   const shippingLabel = conditions
-    ? `Despacho ${conditions.commune.name}: ${formatCLP(conditions.shippingFee)}`
+    ? `Despacho ${conditions.commune.name}: ${
+        conditions.shippingFee === null
+          ? "por confirmar según distancia"
+          : formatCLP(conditions.shippingFee)
+      }`
     : null;
 
   if (totals.hasUnpricedItem) {

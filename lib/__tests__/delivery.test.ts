@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  formatShippingFee,
   getShippingForCommune,
   isMinimumSatisfied,
   searchCommunes,
@@ -144,5 +145,68 @@ describe("validación del pedido mínimo", () => {
     expect(padreHurtado.minimumOrder).toBe(100000);
     expect(padreHurtado.shippingFee).toBe(14990);
     expect(padreHurtado.missingAmount).toBe(48000);
+  });
+});
+
+describe("zonas y condiciones especiales", () => {
+  const condiciones = (id: string) => {
+    const result = getShippingForCommune(id);
+    if (!result) throw new Error(`Comuna inexistente: ${id}`);
+    return result;
+  };
+
+  it("cada comuna está en la zona que le corresponde", () => {
+    const esperado: Record<string, number> = {
+      providencia: 1, nunoa: 1, santiago: 1, macul: 1, "san-miguel": 1,
+      "la-reina": 1, "las-condes": 1, "estacion-central": 1, vitacura: 1,
+      recoleta: 1, "san-joaquin": 1, independencia: 1,
+      "la-cisterna": 2, huechuraba: 2, conchali: 2, "el-bosque": 2,
+      cerrillos: 2, penalolen: 2, "lo-espejo": 2, "lo-prado": 2,
+      "pedro-aguirre-cerda": 2, renca: 2, "quinta-normal": 2, "cerro-navia": 2,
+      maipu: 3, "la-florida": 3, quilicura: 3, "san-ramon": 3,
+      "puente-alto": 3, "san-bernardo": 3, "la-granja": 3, "la-pintana": 3,
+      "lo-barnechea": 3,
+      colina: 4, chicureo: 4, lampa: 4, talagante: 4, penaflor: 4,
+      "padre-hurtado": 4, "calera-de-tango": 4, pirque: 4,
+    };
+    for (const [id, zoneId] of Object.entries(esperado)) {
+      expect(condiciones(id).zone.id, `zona de ${id}`).toBe(zoneId);
+    }
+  });
+
+  it("La Florida conserva su despacho comercial de $5.000", () => {
+    const florida = condiciones("la-florida");
+    expect(florida.zone.id).toBe(3);
+    expect(florida.minimumOrder).toBe(60000);
+    expect(florida.shippingFee).toBe(5000);
+  });
+
+  it("Maipú y La Pintana despachan a $4.990", () => {
+    expect(condiciones("maipu").shippingFee).toBe(4990);
+    expect(condiciones("la-pintana").shippingFee).toBe(4990);
+  });
+
+  it("Pudahuel deja la tarifa pendiente en vez de arriesgar un valor", () => {
+    const pudahuel = condiciones("pudahuel");
+    expect(pudahuel.pricingPending).toBe(true);
+    expect(pudahuel.shippingFee).toBeNull();
+    expect(pudahuel.commune.deliveryNote).toContain("distancia");
+  });
+
+  it("Pudahuel declara sus tres tramos de distancia", () => {
+    const tramos = condiciones("pudahuel").distanceTiers;
+    expect(tramos).toHaveLength(3);
+    expect(tramos?.[0]).toMatchObject({ minimumOrder: 50000, shippingFee: 4990 });
+    expect(tramos?.[1]).toMatchObject({ minimumOrder: 60000, shippingFee: 4990 });
+    expect(tramos?.[2]).toMatchObject({ minimumOrder: 100000, shippingFee: 14990 });
+  });
+
+  it("a Pudahuel se le exige el mínimo del tramo más cercano", () => {
+    expect(condiciones("pudahuel").minimumOrder).toBe(50000);
+  });
+
+  it("formatShippingFee nunca inventa un monto pendiente", () => {
+    expect(formatShippingFee(4990)).toBe("$4.990");
+    expect(formatShippingFee(null)).toBe("Por confirmar");
   });
 });

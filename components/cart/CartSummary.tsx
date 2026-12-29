@@ -64,8 +64,16 @@ export function CartSummary({
               </button>
             ) : null}
           </dt>
-          <dd className={conditions ? "price" : "text-[0.82rem] font-semibold text-leather"}>
-            {conditions ? formatCLP(conditions.shippingFee) : "Por calcular"}
+          <dd
+            className={
+              conditions && conditions.shippingFee !== null
+                ? "price"
+                : "text-[0.82rem] font-semibold text-leather"
+            }
+          >
+            {conditions?.shippingFee !== null && conditions !== null
+              ? formatCLP(conditions.shippingFee)
+              : "Por confirmar"}
           </dd>
         </div>
       </dl>

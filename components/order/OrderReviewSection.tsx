@@ -10,6 +10,7 @@ import {
   deliveryWindowShort,
 } from "@/data/business";
 import { productsById } from "@/data/products";
+import { formatShippingFee } from "@/lib/delivery";
 import { trackEvent } from "@/lib/analytics";
 import { formatCLP, formatWeightRange } from "@/lib/format";
 import { normalizeChileanPhone } from "@/lib/phone";
@@ -226,7 +227,7 @@ export function OrderReviewSection() {
                   />
                   <Row
                     label="Despacho"
-                    value={commune ? formatCLP(commune.shippingFee) : undefined}
+                    value={commune ? formatShippingFee(commune.shippingFee) : undefined}
                   />
                   <Row label="Días de reparto" value={deliveryDaysLabel} />
                   <Row label="Horario aproximado" value={deliveryWindowShort} />
@@ -292,7 +293,7 @@ export function OrderReviewSection() {
                   <div className="flex justify-between gap-4">
                     <dt className="text-charcoal-muted">Despacho</dt>
                     <dd className={commune ? "price" : "text-[0.8rem] text-leather"}>
-                      {commune ? formatCLP(commune.shippingFee) : "Por calcular"}
+                      {commune ? formatShippingFee(commune.shippingFee) : "Por calcular"}
                     </dd>
                   </div>
                 </dl>
