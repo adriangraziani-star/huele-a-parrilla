@@ -46,6 +46,15 @@ export const businessConfig = {
   deliveryDays: ["martes", "jueves", "viernes", "sábado"] as const,
   deliveryWindow: { from: "13:00", to: "19:00" },
   advanceHours: 14,
+  /**
+   * Margen de pesaje de los productos vendidos por kilogramo.
+   *
+   * La carne se corta a mano, de modo que el peso real puede superar lo pedido.
+   * Se cotiza un rango que llega hasta 300 g por encima de la cantidad
+   * solicitada. El margen es POR PRODUCTO: no se multiplica por los kilos
+   * pedidos ni se repite si el mismo producto aparece en más de una línea.
+   */
+  weightToleranceKg: 0.3,
   socialLinks: {
     instagram: null as string | null,
     facebook: null as string | null,

@@ -8,21 +8,38 @@ import { catalogProducts, getProduct, products } from "@/data/products";
 
 /** Precios vigentes declarados como fuente única. */
 const officialPrices: Record<string, number> = {
-  filete: 17990,
-  entrana: 16990,
+  filete: 18990,
+  entrana: 17990,
   "flat-iron": 15990,
-  "lomo-vetado": 15990,
+  "lomo-vetado": 17990,
   entrecot: 15990,
-  "lomo-liso": 14990,
+  "lomo-liso": 16990,
   tomahawk: 14990,
   "punta-de-ganso": 14990,
   "pieza-vacio-argentino": 12990,
   "asado-de-tiras": 11990,
-  estomaguillo: 11990,
+  estomaguillo: 12990,
   "costillar-americano": 10990,
   "costillar-con-malaya": 10990,
   "chuleta-ahumada": 10990,
   carbon: 4990,
+  // Incorporados en la actualización de diciembre.
+  arrachera: 13990,
+  asiento: 13990,
+  "molida-tartaro": 12990,
+  "molida-especial": 10990,
+  osobuco: 9990,
+  "churrasco-de-posta": 12990,
+  "cazuela-surtida-de-vacuno": 9990,
+  "carne-de-cerdo-para-chicharron": 5990,
+  "pernil-de-cerdo": 6990,
+  prietas: 7990,
+  "lomo-de-cerdo": 8990,
+  lengua: 11990,
+  "truto-entero": 5990,
+  "truto-largo": 5990,
+  "truto-corto": 5990,
+  "truto-ala": 5990,
 };
 
 /** Rangos de peso vigentes. */
@@ -31,7 +48,7 @@ const officialRanges: Record<string, [number, number]> = {
   tomahawk: [1, 1.5],
   "flat-iron": [1.5, 2.2],
   "punta-de-ganso": [1.4, 2],
-  "pieza-vacio-argentino": [4, 5.7],
+  "pieza-vacio-argentino": [4.6, 5.7],
   estomaguillo: [6, 8],
   "costillar-americano": [1.5, 2.2],
   lengua: [1.4, 1.9],
@@ -110,7 +127,7 @@ describe("integridad del catálogo", () => {
 
   it("charchas, chunchules y longaniza ahumada se publican con su precio", () => {
     const esperado = {
-      charchas: 6990,
+      charchas: 5990,
       chunchules: 7990,
       "longaniza-ahumada": 7990,
     };

@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { formatCLP, formatPriceRange, formatWeightRange } from "@/lib/format";
+import { businessConfig } from "@/data/business";
 import {
   calculateCartItem,
   calculateVariableWeightRange,
@@ -25,6 +26,11 @@ interface ProductCardProps {
  * espacio y composición. Cuando en el futuro `product.image` deje de ser null,
  * la imagen se renderiza sin alterar la lógica comercial.
  */
+/** "hasta 300 g más" — el margen de pesaje expresado en gramos. */
+const weightToleranceLabel = `hasta ${Math.round(
+  businessConfig.weightToleranceKg * 1000,
+)} g más`;
+
 export function ProductCard({ product, inCart, onAdd }: ProductCardProps) {
   const rules = getQuantityRules(product, null);
   const [quantity, setQuantity] = useState(rules.minimum);
@@ -62,9 +68,9 @@ export function ProductCard({ product, inCart, onAdd }: ProductCardProps) {
       case "KG_WITH_WHOLE_PIECE_REFERENCE":
         return product.wholePieceWeightMin !== null && product.wholePieceWeightMax !== null
           ? `Desde 1 kg · pieza entera ${formatWeightRange(product.wholePieceWeightMin, product.wholePieceWeightMax)} aprox.`
-          : "Venta por kilogramo";
+          : `Venta por kilogramo · ${weightToleranceLabel}`;
       default:
-        return "Venta por kilogramo";
+        return `Venta por kilogramo · ${weightToleranceLabel}`;
     }
   })();
 
@@ -136,10 +142,12 @@ export function ProductCard({ product, inCart, onAdd }: ProductCardProps) {
               size="sm"
             />
 
-            {/* El valor de la línea aparece cuando el cliente ajusta la
-                cantidad; en el mínimo coincidiría con el precio ya visible
-                arriba y solo duplicaría información. */}
-            {calculation && !calculation.pricePending && quantity > rules.minimum ? (
+            {/* El valor de la línea aparece al ajustar la cantidad y también
+                cuando es un rango: el margen de pesaje existe desde el primer
+                kilo y el cliente debe verlo antes de agregar el producto. */}
+            {calculation &&
+            !calculation.pricePending &&
+            (quantity > rules.minimum || !calculation.exact) ? (
               <p className="mt-2 text-right text-[0.85rem]" aria-live="polite">
                 <span className="text-charcoal-muted">Subtotal: </span>
                 <span className="price">

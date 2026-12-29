@@ -1,3 +1,4 @@
+import { businessConfig } from "@/data/business";
 import {
   formatCLP,
   formatNumber,
@@ -107,23 +108,39 @@ export const formatQuantityLabel = (
   }
 };
 
-/** Producto vendido libremente por kilogramo. */
+/**
+ * Producto vendido libremente por kilogramo.
+ *
+ * La carne se corta a mano, de modo que el peso real puede superar lo pedido.
+ * Por eso se cotiza un rango que llega hasta `weightToleranceKg` por encima de
+ * la cantidad solicitada. El margen es un valor fijo por producto: no crece con
+ * los kilos pedidos. `applyWeightTolerance` permite desactivarlo en la segunda
+ * y siguientes líneas de un mismo producto, para no cobrarlo dos veces.
+ */
 const calculateKgProduct = (
   product: Product,
   quantity: number,
+  applyWeightTolerance: boolean,
 ): PriceCalculation => {
   const price = product.price ?? 0;
-  const subtotal = Math.round(price * quantity);
+  const tolerance = applyWeightTolerance ? businessConfig.weightToleranceKg : 0;
+  const weightMin = quantity;
+  const weightMax = quantity + tolerance;
+  const min = Math.round(price * weightMin);
+  const max = Math.round(price * weightMax);
+
   return {
-    min: subtotal,
-    max: subtotal,
-    exact: true,
+    min,
+    max,
+    exact: min === max,
     pricePending: false,
-    weightMin: quantity,
-    weightMax: quantity,
+    weightMin,
+    weightMax,
     quantityLabel: `${formatNumber(quantity)} kg`,
-    weightLabel: null,
-    priceLabel: formatCLP(subtotal),
+    weightLabel:
+      min === max ? null : `${formatWeightRange(weightMin, weightMax)} aprox.`,
+    priceLabel:
+      min === max ? formatCLP(min) : `${formatPriceRange(min, max)} aprox.`,
   };
 };
 
@@ -215,10 +232,13 @@ export const calculateCartItem = (
   product: Product,
   quantity: number,
   preparationType: PreparationType | null = null,
+  options: { applyWeightTolerance?: boolean } = {},
 ): PriceCalculation => {
+  const applyWeightTolerance = options.applyWeightTolerance ?? true;
+
   switch (product.saleMode) {
     case "KG_STANDARD":
-      return calculateKgProduct(product, quantity);
+      return calculateKgProduct(product, quantity, applyWeightTolerance);
 
     case "PIECE_VARIABLE_WEIGHT":
       return calculateVariablePieceProduct(
@@ -238,7 +258,7 @@ export const calculateCartItem = (
           { singular: "pieza entera", plural: "piezas enteras" },
         );
       }
-      return calculateKgProduct(product, quantity);
+      return calculateKgProduct(product, quantity, applyWeightTolerance);
 
     case "FIXED_UNIT":
       return calculateFixedUnitProduct(product, quantity);
@@ -275,10 +295,19 @@ export interface CartLine {
 export const buildCartLines = (
   items: CartItem[],
   resolveProduct: (productId: string) => Product | null,
-): CartLine[] =>
-  items.flatMap((item) => {
+): CartLine[] => {
+  // El margen de pesaje corresponde al producto, no a la línea. Si el mismo
+  // corte aparece dos veces (por ejemplo una pieza entera y otra porcionada),
+  // solo la primera línea lo lleva, para no cotizarlo dos veces.
+  const yaConMargen = new Set<string>();
+
+  return items.flatMap((item) => {
     const product = resolveProduct(item.productId);
     if (!product) return [];
+
+    const applyWeightTolerance = !yaConMargen.has(product.id);
+    yaConMargen.add(product.id);
+
     return [
       {
         item,
@@ -287,10 +316,12 @@ export const buildCartLines = (
           product,
           item.quantity,
           item.preparationType,
+          { applyWeightTolerance },
         ),
       },
     ];
   });
+};
 
 /** Suma los extremos por separado. Nunca colapsa el rango en un promedio. */
 export const calculateCartSubtotal = (

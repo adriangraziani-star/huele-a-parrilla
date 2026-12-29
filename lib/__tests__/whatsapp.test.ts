@@ -97,13 +97,13 @@ describe("mensaje de WhatsApp", () => {
     expect(message).toContain("Indicaciones: Poca grasa");
     expect(message).toContain("• Filete — 1 pieza");
     expect(message).toContain("Peso aprox.: 1,8–2,8 kg");
-    expect(message).toContain("Valor estimado: $32.382–$50.372");
+    expect(message).toContain("Valor estimado: $34.182–$53.172");
     expect(message).toContain("• Carbón — 2 bolsas de 2,5 kg");
 
     expect(message).toContain("*VALORES*");
-    expect(message).toContain("Productos: $74.342–$92.332 aprox.");
+    expect(message).toContain("Productos: $80.142–$104.529 aprox.");
     expect(message).toContain("Despacho Ñuñoa: $2.990");
-    expect(message).toContain("Total estimado: $77.332–$95.322 aprox.");
+    expect(message).toContain("Total estimado: $83.132–$107.519 aprox.");
     expect(message).toContain("Forma de pago: Transferencia");
     expect(message).toContain("14 horas de anticipación");
   });
