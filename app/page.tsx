@@ -2,6 +2,7 @@ import { CartDrawer } from "@/components/cart/CartDrawer";
 import { MobileCartBar } from "@/components/cart/MobileCartBar";
 import { CatalogSection } from "@/components/catalog/CatalogSection";
 import { CustomizationHost } from "@/components/catalog/CustomizationHost";
+import { DeliveryDateSection } from "@/components/delivery/DeliveryDateSection";
 import { DeliverySection } from "@/components/delivery/DeliverySection";
 import { CustomerFormSection } from "@/components/forms/CustomerFormSection";
 import { Footer } from "@/components/layout/Footer";
@@ -23,9 +24,13 @@ export default function HomePage() {
         <HeroSection />
         <ValuePropositionSection />
         <HowItWorksSection />
+        {/* El recorrido sigue el orden en que el cliente decide: primero su
+            comuna, porque define el mínimo y el despacho; después el pedido;
+            luego la fecha; y recién entonces sus datos. */}
+        <DeliverySection />
         <CatalogSection />
         <EditorialStrip />
-        <DeliverySection />
+        <DeliveryDateSection />
         <CustomerFormSection />
         <OrderReviewSection />
         <FAQSection />

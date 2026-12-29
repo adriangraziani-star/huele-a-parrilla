@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 
 import { ProductCard } from "@/components/catalog/ProductCard";
 import { IconSearch } from "@/components/ui/Icons";
+import { bestSellerIds, isGrillCut } from "@/data/catalog-layout";
 import { categories } from "@/data/categories";
 import { catalogProducts } from "@/data/products";
 import { trackEvent } from "@/lib/analytics";
@@ -12,18 +13,49 @@ import { useOrder } from "@/store/order-store";
 import { useUi } from "@/store/ui-store";
 import type { CategoryId, Product } from "@/types";
 
-type Filter = CategoryId | "todos";
+type Filter = CategoryId | "mas-vendidos" | "todos";
 
 const filters: { id: Filter; label: string }[] = [
-  { id: "todos", label: "Todos" },
+  { id: "mas-vendidos", label: "Más vendidos" },
   ...[...categories]
     .sort((a, b) => a.order - b.order)
     .map((category) => ({ id: category.id as Filter, label: category.name })),
+  { id: "todos", label: "Ver todos" },
 ];
+
+/** Un bloque de productos con su encabezado, tal como se dibuja. */
+interface ProductGroup {
+  key: string;
+  title: string | null;
+  products: Product[];
+}
+
+/**
+ * Los más vendidos abren el catálogo en el orden exacto que fijó el negocio,
+ * no por precio ni por categoría.
+ */
+const bestSellers = (): Product[] =>
+  bestSellerIds.flatMap((id) => {
+    const product = catalogProducts.find((entry) => entry.id === id);
+    return product ? [product] : [];
+  });
+
+/**
+ * Vacuno y Cerdo se parten en cortes de parrilla y el resto. Cada producto
+ * cae en un solo grupo, de modo que ninguno aparece dos veces.
+ */
+const splitByUse = (products: Product[]): ProductGroup[] => {
+  const parrilla = products.filter((product) => isGrillCut(product.id));
+  const otros = products.filter((product) => !isGrillCut(product.id));
+  return [
+    { key: "parrilla", title: "Cortes parrilleros", products: parrilla },
+    { key: "otros", title: "Otros cortes", products: otros },
+  ].filter((group) => group.products.length > 0);
+};
 
 export function CatalogSection() {
   const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState<Filter>("todos");
+  const [filter, setFilter] = useState<Filter>("mas-vendidos");
   const { items, addItem } = useOrder();
   const { openCustomization, showToast } = useUi();
 
@@ -32,15 +64,49 @@ export function CatalogSection() {
     [items],
   );
 
-  const visibleProducts = useMemo(() => {
+  const groups = useMemo<ProductGroup[]>(() => {
     const term = normalizeSearchText(query);
-    return catalogProducts.filter((product) => {
-      const matchesCategory = filter === "todos" || product.categoryId === filter;
-      const matchesQuery =
-        term.length === 0 || normalizeSearchText(product.name).includes(term);
-      return matchesCategory && matchesQuery;
-    });
+
+    // Buscar recorre el catálogo entero: el filtro activo no debe esconder un
+    // producto que el cliente está escribiendo por su nombre.
+    if (term.length > 0) {
+      const encontrados = catalogProducts.filter((product) =>
+        normalizeSearchText(product.name).includes(term),
+      );
+      return encontrados.length > 0
+        ? [{ key: "busqueda", title: null, products: encontrados }]
+        : [];
+    }
+
+    if (filter === "mas-vendidos") {
+      return [{ key: "mas-vendidos", title: null, products: bestSellers() }];
+    }
+
+    if (filter === "todos") {
+      return [...categories]
+        .sort((a, b) => a.order - b.order)
+        .map((category) => ({
+          key: category.id,
+          title: category.name,
+          products: catalogProducts.filter(
+            (product) => product.categoryId === category.id,
+          ),
+        }))
+        .filter((group) => group.products.length > 0);
+    }
+
+    const deLaCategoria = catalogProducts.filter(
+      (product) => product.categoryId === filter,
+    );
+    return filter === "vacuno" || filter === "cerdo"
+      ? splitByUse(deLaCategoria)
+      : [{ key: filter, title: null, products: deLaCategoria }];
   }, [query, filter]);
+
+  const visibleCount = groups.reduce(
+    (total, group) => total + group.products.length,
+    0,
+  );
 
   const handleAdd = (product: Product, quantity: number) => {
     // Sin personalización posible, el producto entra directamente al pedido.
@@ -127,7 +193,7 @@ export function CatalogSection() {
           </div>
         </div>
 
-        {visibleProducts.length === 0 ? (
+        {visibleCount === 0 ? (
           <div className="panel mt-8 px-6 py-12 text-center">
             <p className="display-3">No encontramos productos con ese nombre</p>
             <p className="mt-2 text-sm text-charcoal-muted">
@@ -147,19 +213,40 @@ export function CatalogSection() {
         ) : (
           <>
             <p className="mt-6 text-[0.8rem] text-charcoal-muted" aria-live="polite">
-              {visibleProducts.length}{" "}
-              {visibleProducts.length === 1 ? "producto" : "productos"}
+              {visibleCount} {visibleCount === 1 ? "producto" : "productos"}
             </p>
-            <div className="mt-4 grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-              {visibleProducts.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  inCart={productsInCart.has(product.id)}
-                  onAdd={handleAdd}
-                />
-              ))}
-            </div>
+
+            {groups.map((group) => (
+              <section key={group.key} className="mt-4">
+                {group.title ? (
+                  <h3 className="hairline mb-4 pt-5 text-[0.78rem] font-bold uppercase tracking-[0.16em] text-leather">
+                    {group.title}
+                  </h3>
+                ) : null}
+                <div className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+                  {group.products.map((product) => (
+                    <ProductCard
+                      key={product.id}
+                      product={product}
+                      inCart={productsInCart.has(product.id)}
+                      onAdd={handleAdd}
+                    />
+                  ))}
+                </div>
+              </section>
+            ))}
+
+            {filter === "mas-vendidos" && query.length === 0 ? (
+              <div className="mt-8 text-center">
+                <button
+                  type="button"
+                  onClick={() => handleFilter("todos")}
+                  className="btn btn-outline"
+                >
+                  Ver el catálogo completo
+                </button>
+              </div>
+            ) : null}
           </>
         )}
 

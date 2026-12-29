@@ -1,20 +1,31 @@
-import { IconKnife, IconLeaf, IconTruck } from "@/components/ui/Icons";
+import {
+  IconCheck,
+  IconKnife,
+  IconLeaf,
+  IconTruck,
+} from "@/components/ui/Icons";
 
+/** Las cuatro razones que el negocio quiere que el cliente vea primero. */
 const pillars = [
   {
+    icon: IconCheck,
+    title: "Pagas al recibir",
+    body: "Pago al recibir tu pedido. No pagas nada por adelantado.",
+  },
+  {
     icon: IconLeaf,
-    title: "Origen",
+    title: "Carne fresca nacional",
     body: "Carne proveniente del sur de Chile, principalmente de Osorno.",
   },
   {
     icon: IconKnife,
-    title: "Preparación",
-    body: "Cortes preparados según los requerimientos de cada cliente.",
+    title: "Cortes limpios",
+    body: "Recibes los cortes limpios, preparados para cada jornada de despacho.",
   },
   {
     icon: IconTruck,
-    title: "Entrega",
-    body: "Despacho directo al domicilio en Santiago.",
+    title: "Preparación personalizada",
+    body: "Cortes preparados según los requerimientos de cada cliente.",
   },
 ];
 
@@ -38,7 +49,7 @@ export function ValuePropositionSection() {
           </div>
         </div>
 
-        <div className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-leather/20 bg-leather/20 md:grid-cols-3">
+        <div className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-leather/20 bg-leather/20 sm:grid-cols-2 lg:grid-cols-4">
           {pillars.map((pillar) => (
             <div key={pillar.title} className="bg-cream px-6 py-8">
               <pillar.icon className="text-copper" width={26} height={26} />

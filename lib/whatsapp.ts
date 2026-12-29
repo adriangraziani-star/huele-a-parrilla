@@ -142,8 +142,12 @@ export const generateWhatsAppMessage = (
     );
   }
 
+  // Con fecha elegida ya no hay jornada que coordinar: pedirlo igual
+  // confundiría al cliente y haría dudar de lo que acaba de seleccionar.
   blocks.push(
-    `Quedo atento para coordinar la jornada de despacho disponible (${deliveryDaysLabel}). ¡Gracias!`,
+    order.delivery.deliveryDate
+      ? "Quedo atento a la confirmación de mi pedido. ¡Gracias!"
+      : `Quedo atento para coordinar la jornada de despacho disponible (${deliveryDaysLabel}). ¡Gracias!`,
   );
 
   return blocks.join("\n\n");

@@ -243,6 +243,23 @@ describe("fecha de entrega en el mensaje", () => {
     expect(message).toContain("Fecha: martes, 12 de enero, 13:00 a 19:00 hrs");
   });
 
+  it("con fecha elegida ya no pide coordinar la jornada", () => {
+    const lines = [makeLine("lomo-vetado", 2)];
+    const message = generateWhatsAppMessage(buildOrder(lines), lines);
+    expect(message).toContain("Quedo atento a la confirmación de mi pedido.");
+    expect(message).not.toContain("coordinar la jornada");
+  });
+
+  it("sin fecha mantiene la coordinación por WhatsApp", () => {
+    const lines = [makeLine("lomo-vetado", 2)];
+    const order = buildOrder(lines);
+    const message = generateWhatsAppMessage(
+      { ...order, delivery: { ...order.delivery, deliveryDate: null } },
+      lines,
+    );
+    expect(message).toContain("coordinar la jornada de despacho");
+  });
+
   it("se omite por completo cuando no se eligió jornada", () => {
     const lines = [makeLine("lomo-vetado", 2)];
     const order = buildOrder(lines);

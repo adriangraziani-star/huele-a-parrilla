@@ -21,8 +21,8 @@ const steps = [
   },
   {
     number: "03",
-    title: "Coordina tu despacho",
-    body: `Despachamos los días ${deliveryDaysLabel}, aproximadamente entre las ${deliveryWindowLabel}. La jornada específica se coordina contigo por WhatsApp.`,
+    title: "Elige tu fecha de entrega",
+    body: `Despachamos los días ${deliveryDaysLabel}, aproximadamente entre las ${deliveryWindowLabel}. Eliges la jornada que te acomode en el mismo sitio.`,
   },
   {
     number: "04",

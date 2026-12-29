@@ -8,11 +8,14 @@ import { scrollToSection } from "@/lib/scroll";
 import { useOrder } from "@/store/order-store";
 import { useUi } from "@/store/ui-store";
 
+// Sigue el orden real de la página, para que el menú y el recorrido del
+// cliente cuenten lo mismo.
 const navLinks = [
   { id: "inicio", label: "Inicio" },
   { id: "como-funciona", label: "Cómo funciona" },
-  { id: "catalogo", label: "Catálogo" },
   { id: "despacho", label: "Despacho" },
+  { id: "catalogo", label: "Catálogo" },
+  { id: "fecha", label: "Fecha" },
   { id: "faq", label: "Preguntas frecuentes" },
 ];
 
