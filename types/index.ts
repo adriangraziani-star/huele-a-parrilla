@@ -187,6 +187,19 @@ export interface CartTotals {
   requiresAdvancePreparation: boolean;
 }
 
+/** Una jornada de reparto tal como se ofrece en el calendario. */
+export interface DeliverySlot {
+  /** "2026-12-30" */
+  isoDate: string;
+  /** "martes" */
+  weekday: string;
+  available: boolean;
+  /** Cupos restantes, o `null` cuando la jornada no lleva control. */
+  remainingCapacity: number | null;
+  /** Por qué no puede elegirse, cuando corresponde. */
+  unavailableReason: string | null;
+}
+
 export type ResidenceType = "house" | "apartment";
 export type PaymentMethod = "bank_transfer" | "cash";
 
@@ -198,6 +211,8 @@ export interface CustomerData {
 
 export interface DeliveryData {
   address: string;
+  /** Jornada elegida en el calendario, en formato "AAAA-MM-DD". */
+  deliveryDate: string | null;
   residenceType: ResidenceType | null;
   apartmentNumber: string;
   deliveryInstructions: string;

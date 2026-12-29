@@ -57,6 +57,7 @@ interface OrderState {
 const emptyCustomer: CustomerData = { fullName: "", phone: "", email: "" };
 const emptyDelivery: DeliveryData = {
   address: "",
+  deliveryDate: null,
   residenceType: null,
   apartmentNumber: "",
   deliveryInstructions: "",

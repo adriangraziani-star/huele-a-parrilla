@@ -11,6 +11,8 @@ import {
 } from "@/data/business";
 import { productsById } from "@/data/products";
 import { formatShippingFee } from "@/lib/delivery";
+import { useMinuteClock } from "@/hooks/useMinuteClock";
+import { formatDeliveryDate, isSelectableDate } from "@/lib/schedule";
 import { trackEvent } from "@/lib/analytics";
 import { formatCLP, formatWeightRange } from "@/lib/format";
 import { normalizeChileanPhone } from "@/lib/phone";
@@ -41,12 +43,17 @@ export function OrderReviewSection() {
     payment,
   } = useOrder();
   const { openCart, showToast } = useUi();
+  const now = useMinuteClock();
   const [opened, setOpened] = useState(false);
 
   const formComplete =
     !isBlank(customer.fullName) &&
     normalizeChileanPhone(customer.phone).valid &&
     !isBlank(delivery.address) &&
+    // No basta con que haya una fecha: debe seguir alcanzando a prepararse.
+    delivery.deliveryDate !== null &&
+    now !== null &&
+    isSelectableDate(delivery.deliveryDate, now) &&
     delivery.residenceType !== null &&
     (delivery.residenceType !== "apartment" || !isBlank(delivery.apartmentNumber)) &&
     payment.method !== null;
@@ -229,7 +236,14 @@ export function OrderReviewSection() {
                     label="Despacho"
                     value={commune ? formatShippingFee(commune.shippingFee) : undefined}
                   />
-                  <Row label="Días de reparto" value={deliveryDaysLabel} />
+                  <Row
+                    label="Fecha de entrega"
+                    value={
+                      delivery.deliveryDate
+                        ? formatDeliveryDate(delivery.deliveryDate)
+                        : undefined
+                    }
+                  />
                   <Row label="Horario aproximado" value={deliveryWindowShort} />
                 </dl>
                 <p className="mt-3 text-[0.82rem] text-charcoal-muted">

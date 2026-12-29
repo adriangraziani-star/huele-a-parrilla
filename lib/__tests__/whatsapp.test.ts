@@ -56,6 +56,7 @@ const buildOrder = (
     },
     delivery: {
       address: "Av. Irarrázaval 1234",
+      deliveryDate: "2027-01-12",
       residenceType: "apartment",
       apartmentNumber: "804",
       deliveryInstructions: "Llamar al llegar.",
@@ -100,6 +101,7 @@ describe("mensaje de WhatsApp", () => {
     expect(message).toContain("Valor estimado: $34.182–$53.172");
     expect(message).toContain("• Carbón — 2 bolsas de 2,5 kg");
 
+    expect(message).toContain("Fecha: martes, 12 de enero, 13:00 a 19:00 hrs");
     expect(message).toContain("*VALORES*");
     expect(message).toContain("Productos: $80.142–$104.529 aprox.");
     expect(message).toContain("Despacho Ñuñoa: $2.990");
@@ -114,6 +116,7 @@ describe("mensaje de WhatsApp", () => {
       customer: { fullName: "Ana Soto", phone: "912345678", email: "" },
       delivery: {
         address: "Los Militares 1234",
+        deliveryDate: null,
         residenceType: "house",
         apartmentNumber: "",
         deliveryInstructions: "",
@@ -230,5 +233,23 @@ describe("saneamiento de texto libre", () => {
   it("normaliza texto para búsquedas", () => {
     expect(normalizeSearchText("Peñalolén")).toBe("penalolen");
     expect(normalizeSearchText("  TOMAHAWK ")).toBe("tomahawk");
+  });
+});
+
+describe("fecha de entrega en el mensaje", () => {
+  it("aparece con su jornada y su ventana horaria", () => {
+    const lines = [makeLine("lomo-vetado", 2)];
+    const message = generateWhatsAppMessage(buildOrder(lines), lines);
+    expect(message).toContain("Fecha: martes, 12 de enero, 13:00 a 19:00 hrs");
+  });
+
+  it("se omite por completo cuando no se eligió jornada", () => {
+    const lines = [makeLine("lomo-vetado", 2)];
+    const order = buildOrder(lines);
+    const message = generateWhatsAppMessage(
+      { ...order, delivery: { ...order.delivery, deliveryDate: null } },
+      lines,
+    );
+    expect(message).not.toContain("Fecha:");
   });
 });

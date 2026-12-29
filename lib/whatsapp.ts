@@ -2,6 +2,7 @@ import {
   businessConfig,
   deliveryDaysLabel,
 } from "@/data/business";
+import { formatDeliverySlot } from "@/lib/schedule";
 import { formatCLP, formatWeightRange } from "@/lib/format";
 import { normalizeChileanPhone } from "@/lib/phone";
 import { formatEstimate, type CartLine } from "@/lib/pricing";
@@ -89,6 +90,9 @@ export const generateWhatsAppMessage = (
     }
   }
   pushIfPresent(deliveryRows, "Indicaciones", order.delivery.deliveryInstructions.trim());
+  if (order.delivery.deliveryDate) {
+    deliveryRows.push(`Fecha: ${formatDeliverySlot(order.delivery.deliveryDate)}`);
+  }
   blocks.push(deliveryRows.join("\n"));
 
   // PEDIDO
